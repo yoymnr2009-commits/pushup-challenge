@@ -15,6 +15,7 @@ jobs:
         run: |
           best=""; bestv="0.0.0"
           for z in pushup-app-no-yml*.zip; do
+            [ -f "$z" ] || continue
             v=$(unzip -p "$z" 'pushup-app/app/build.gradle.kts' 2>/dev/null | grep -oE '"[0-9]+\.[0-9]+\.[0-9]+"' | head -1 | tr -d '"')
             echo "$z -> version ${v:-unknown}"
             if [ -n "$v" ] && [ "$(printf '%s\n%s\n' "$bestv" "$v" | sort -V | tail -1)" = "$v" ]; then
@@ -24,9 +25,18 @@ jobs:
           echo "Selected: $best (version $bestv)"
           test -n "$best"
           unzip -o "$best"
+      - name: Keep extracted source in repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pushup-app
+          if ! git diff --cached --quiet; then
+            git commit -m "Add extracted Android project source"
+            git push
+          fi
       - name: Build release APK
         working-directory: pushup-app
-        run: gradle assembleRelease -PversionName=0.3.${{ github.run_number }} --stacktrace
+        run: gradle assembleRelease -PversionName=0.4.${{ github.run_number }} --stacktrace
       - name: Prepare APK file
         run: |
           apk=$(find pushup-app/app/build/outputs/apk -name '*.apk' | head -1)
@@ -37,10 +47,10 @@ jobs:
           fi
           echo "Found APK: $apk"
           cp "$apk" pushup.apk
-          ls -lh pushup.apk
+          ls -l pushup.apk
       - name: Publish Release with direct APK download
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.3.${{ github.run_number }}
-          name: Push-Up Challenge v0.3.${{ github.run_number }}
+          tag_name: v0.4.${{ github.run_number }}
+          name: Push-Up Challenge v0.4.${{ github.run_number }}
           files: pushup.apk
