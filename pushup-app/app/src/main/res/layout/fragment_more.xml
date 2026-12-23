@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#0B0F14" android:fillViewport="true">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="עוד" android:textColor="#FFFFFF" android:textSize="32sp" android:textStyle="bold"
+            android:layout_marginBottom="20dp"/>
+
+        <LinearLayout style="@style/CardStyle">
+            <TextView android:text="עדכונים" style="@style/HeaderStyle"/>
+            <TextView android:id="@+id/updateStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="#9AA7B4" android:textSize="14sp" android:layout_marginTop="8dp"/>
+            <Button android:id="@+id/checkUpdateBtn" android:text="בדוק עדכונים" style="@style/ButtonStyle"/>
+            <Button android:id="@+id/downloadUpdateBtn" android:text="הורד והתקן" android:visibility="gone" style="@style/ButtonStyle"/>
+            <ProgressBar android:id="@+id/updateProgress" style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:max="100" android:progress="0" android:visibility="gone" android:layout_marginTop="12dp"
+                android:progressTint="#00E5A0"/>
+            <TextView android:id="@+id/updateProgressText" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="#9AA7B4" android:textSize="14sp" android:visibility="gone" android:layout_marginTop="6dp"/>
+            <Switch android:id="@+id/autoUpdateSwitch" android:text="בדיקה אוטומטית" android:textColor="#FFFFFF" android:layout_marginTop="12dp"/>
+            <EditText android:id="@+id/tokenInput" android:hint="GitHub Token" android:textColor="#FFFFFF"
+                android:textColorHint="#9AA7B4" android:inputType="textPassword" android:layout_marginTop="12dp"
+                android:backgroundTint="#00E5A0"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp">
+                <Button android:id="@+id/saveTokenBtn" android:text="שמור" style="@style/ButtonStyle" android:layout_weight="1"/>
+                <Button android:id="@+id/createTokenBtn" android:text="איך יוצרים?" style="@style/ButtonStyle" android:layout_weight="1"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout style="@style/CardStyle">
+            <TextView android:text="יעד יומי" style="@style/HeaderStyle"/>
+            <TextView android:id="@+id/targetInfo" android:textColor="#9AA7B4" android:layout_marginTop="8dp"/>
+            <SeekBar android:id="@+id/daySeek" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:max="364" android:progressTint="#00E5A0" android:thumbTint="#00E5A0"/>
+            <TextView android:id="@+id/daySeekInfo" android:textColor="#FFFFFF" android:textSize="16sp"/>
+        </LinearLayout>
+
+        <LinearLayout style="@style/CardStyle">
+            <TextView android:text="התאמה אישית" style="@style/HeaderStyle"/>
+            <EditText android:id="@+id/nameInput" android:hint="שם משתמש" android:textColor="#FFFFFF"
+                android:textColorHint="#9AA7B4" android:backgroundTint="#00E5A0"/>
+            <Switch android:id="@+id/frontCameraSwitch" android:text="מצלמה קדמית" android:textColor="#FFFFFF"/>
+            <Switch android:id="@+id/skeletonSwitch" android:text="הצג שלד" android:textColor="#FFFFFF"/>
+            <Switch android:id="@+id/vibrateSwitch" android:text="רטט" android:textColor="#FFFFFF"/>
+            <TextView android:text="צבע ראשי" android:textColor="#9AA7B4" android:layout_marginTop="12dp"/>
+            <LinearLayout android:id="@+id/accentRow" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"/>
+        </LinearLayout>
+
+        <LinearLayout style="@style/CardStyle">
+            <TextView android:text="כיול ספירה" style="@style/HeaderStyle"/>
+            <TextView android:id="@+id/downInfo" android:textColor="#9AA7B4" android:layout_marginTop="8dp"/>
+            <SeekBar android:id="@+id/downSeek" android:max="60" android:progressTint="#00E5A0" android:thumbTint="#00E5A0"/>
+            <TextView android:id="@+id/upInfo" android:textColor="#9AA7B4"/>
+            <SeekBar android:id="@+id/upSeek" android:max="45" android:progressTint="#00E5A0" android:thumbTint="#00E5A0"/>
+            <TextView android:id="@+id/bodyInfo" android:textColor="#9AA7B4"/>
+            <SeekBar android:id="@+id/bodySeek" android:max="50" android:progressTint="#00E5A0" android:thumbTint="#00E5A0"/>
+            <Button android:id="@+id/resetAnglesBtn" android:text="איפוס כיול" style="@style/ButtonStyle"/>
+        </LinearLayout>
+
+        <LinearLayout style="@style/CardStyle">
+            <TextView android:text="חוקי האתגר" style="@style/HeaderStyle"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="#9AA7B4" android:textSize="14sp" android:layout_marginTop="8dp"
+                android:text="מ־1 בינואר 2027, 365 יום. כל יום מוסיפים שכיבה אחת: יום 1 = 1, יום 365 = 365.\nמותר לפצל את השכיבות לאורך כל היום.\nבסוף היום שולחים אישור מאומת או סרטון שמוכיח ביצוע.\nמי שמפסיק ראשון משלם.\nמה עושים בשבת: עוד לא הוחלט עם בן הדוד."/>
+        </LinearLayout>
+
+        <LinearLayout style="@style/CardStyle">
+            <TextView android:text="סטטוס פרויקט" style="@style/HeaderStyle"/>
+            <TextView android:id="@+id/projectStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="#9AA7B4" android:textSize="14sp" android:layout_marginTop="8dp"
+                android:text="גרסה 0.4 · ממשק כמו ההדמיה: בית / אימון / לוח שנה / עוד, עדכונים בתוך האפליקציה ולוגו.\nהספירה: CameraX + ML Kit Pose Detection, אופליין.\nאישור מאומת: חתימת ECDSA מהמכשיר + QR."/>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

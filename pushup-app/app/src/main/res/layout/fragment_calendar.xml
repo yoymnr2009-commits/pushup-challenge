@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="#0B0F14"
+    android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        
+        <!-- Month Header Card -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/bg_card"
+            android:padding="20dp">
+            
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <Button android:id="@+id/prevMonthBtn" android:layout_width="44dp"
+                    android:layout_height="44dp" android:text="‹"
+                    android:backgroundTint="#1F2A38" android:textColor="#FFFFFF"
+                    android:textSize="20sp" android:insetTop="0dp" android:insetBottom="0dp"/>
+                <TextView android:id="@+id/monthTitle" android:layout_width="0dp" android:layout_weight="1"
+                    android:layout_height="wrap_content" android:gravity="center"
+                    android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold"/>
+                <Button android:id="@+id/nextMonthBtn" android:layout_width="44dp"
+                    android:layout_height="44dp" android:text="›"
+                    android:backgroundTint="#1F2A38" android:textColor="#FFFFFF"
+                    android:textSize="20sp" android:insetTop="0dp" android:insetBottom="0dp"/>
+            </LinearLayout>
+            
+            <TextView android:id="@+id/monthSummary" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textColor="#9AA7B4" android:textSize="14sp"
+                android:gravity="center" android:layout_marginTop="12dp"/>
+                
+            <LinearLayout android:id="@+id/weekdayHeader" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="20dp"/>
+                
+            <LinearLayout android:id="@+id/grid" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="12dp"/>
+        </LinearLayout>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="לחיצה על יום עורכת את הרישום שלו. ✓ ירוק = היעד הושג, מספר = חלקי."
+            android:textColor="#9AA7B4" android:textSize="13sp" android:gravity="center" android:layout_marginTop="16dp"/>
+    </LinearLayout>
+</ScrollView>

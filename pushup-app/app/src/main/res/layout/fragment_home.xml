@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="#0B0F14"
+    android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp" android:gravity="center_horizontal">
+        
+        <TextView android:id="@+id/greeting" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="שלום 💪" android:textColor="#FFFFFF" android:textSize="26sp" android:textStyle="bold"
+            android:gravity="center"/>
+        <TextView android:id="@+id/dayInfo" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#9AA7B4" android:textSize="14sp" android:layout_marginTop="6dp"
+            android:gravity="center"/>
+
+        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:background="@drawable/card_background"
+            android:padding="20dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:gravity="center_horizontal">
+                
+                <com.yochanan.pushup.ProgressRingView android:id="@+id/ring"
+                    android:layout_width="220dp" android:layout_height="220dp"/>
+                
+                <TextView android:id="@+id/status" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" android:layout_marginTop="16dp"
+                    android:gravity="center"/>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:layout_marginTop="16dp" android:gravity="center">
+                    <Button android:id="@+id/minusBtn" style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp"
+                        android:layout_marginEnd="6dp" android:text="−1" android:textColor="#FFFFFF"
+                        android:backgroundTint="#22303E" android:textSize="15sp" android:textStyle="bold"
+                        app:cornerRadius="14dp"/>
+                    <Button android:id="@+id/plus1Btn" style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp"
+                        android:layout_marginStart="3dp" android:layout_marginEnd="3dp" android:text="+1" android:textColor="#0B0F14"
+                        android:backgroundTint="#00E5A0" android:textSize="15sp" android:textStyle="bold"
+                        app:cornerRadius="14dp"/>
+                    <Button android:id="@+id/plus5Btn" style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp"
+                        android:layout_marginStart="3dp" android:layout_marginEnd="3dp" android:text="+5" android:textColor="#0B0F14"
+                        android:backgroundTint="#00E5A0" android:textSize="15sp" android:textStyle="bold"
+                        app:cornerRadius="14dp"/>
+                    <Button android:id="@+id/plus10Btn" style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                        android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp"
+                        android:layout_marginStart="6dp" android:text="+10" android:textColor="#0B0F14"
+                        android:backgroundTint="#00E5A0" android:textSize="15sp" android:textStyle="bold"
+                        app:cornerRadius="14dp"/>
+                </LinearLayout>
+
+                <Button android:id="@+id/startWorkoutBtn" style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                    android:layout_width="match_parent" android:layout_height="56dp" android:text="התחל אימון 📷"
+                    android:textColor="#0B0F14" android:backgroundTint="#00E5A0" android:textSize="16sp" android:textStyle="bold"
+                    android:layout_marginTop="12dp" app:cornerRadius="16dp"/>
+            </LinearLayout>
+        </FrameLayout>
+
+        <TextView android:id="@+id/stats" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold" android:layout_marginTop="20dp"
+            android:background="@drawable/card_background" android:padding="16dp" android:gravity="center"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:layout_marginTop="20dp" android:background="@drawable/card_background"
+            android:padding="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="השבוע הזה" android:textColor="#9AA7B4" android:textSize="14sp" android:textStyle="bold"/>
+            <LinearLayout android:id="@+id/weekStrip" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="horizontal"
+                android:layout_marginTop="12dp" android:gravity="center"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
