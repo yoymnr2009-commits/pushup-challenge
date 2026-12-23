@@ -11,13 +11,33 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
-      - name: Unzip project
-        run: unzip -o pushup-app-no-yml.zip
+      - name: Unzip newest project zip
+        run: |
+          best=""; bestv="0.0.0"
+          for z in pushup-app-no-yml*.zip; do
+            v=$(unzip -p "$z" 'pushup-app/app/build.gradle.kts' 2>/dev/null | grep -oE '"[0-9]+\.[0-9]+\.[0-9]+"' | head -1 | tr -d '"')
+            echo "$z -> version ${v:-unknown}"
+            if [ -n "$v" ] && [ "$(printf '%s\n%s\n' "$bestv" "$v" | sort -V | tail -1)" = "$v" ]; then
+              best="$z"; bestv="$v"
+            fi
+          done
+          echo "Selected: $best (version $bestv)"
+          test -n "$best"
+          unzip -o "$best"
       - name: Build release APK
         working-directory: pushup-app
         run: gradle assembleRelease -PversionName=0.3.${{ github.run_number }} --stacktrace
       - name: Prepare APK file
-        run: cp pushup-app/app/build/outputs/apk/release/app-release.apk pushup.apk
+        run: |
+          apk=$(find pushup-app/app/build/outputs/apk -name '*.apk' | head -1)
+          if [ -z "$apk" ]; then
+            echo "No APK found. Files in outputs:"
+            find pushup-app/app/build/outputs -type f || true
+            exit 1
+          fi
+          echo "Found APK: $apk"
+          cp "$apk" pushup.apk
+          ls -lh pushup.apk
       - name: Publish Release with direct APK download
         uses: softprops/action-gh-release@v2
         with:
